@@ -1,0 +1,17 @@
+name: aws-platform-infra          # stops sharing with other "local/" folders
+
+services:
+  floci:
+    image: floci/floci:latest
+    container_name: aws-platform-infra-floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - floci-data:/app/data      # this project's own data volume
+    user: root
+    environment:
+      - FLOCI_STORAGE_MODE=hybrid
+
+volumes:
+  floci-data:                     # becomes aws-platform-infra_floci-data
